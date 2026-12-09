@@ -403,6 +403,7 @@ final class import_question_test extends externallib_advanced_testcase {
         );
 
         $this->assertEquals($returnvalue['questionbankentryid'], $qbankentry->id);
+        $this->assertEquals($returnvalue['version'], $qversion->version);
         $events = $sink->get_events();
         $this->assertEquals(count($events), 2);
         $this->assertInstanceOf('\core\event\question_created', $events['0']);
@@ -456,6 +457,7 @@ final class import_question_test extends externallib_advanced_testcase {
         );
 
         $this->assertEquals($returnvalue['questionbankentryid'], $qbankentryid);
+        $this->assertEquals($returnvalue['version'], 2);
         $events = $sink->get_events();
         $this->assertEquals(count($events), 1);
         $this->assertInstanceOf('\qbank_importasversion\event\question_version_imported', $events['0']);

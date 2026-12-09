@@ -128,7 +128,7 @@ A manifest file will have the name `instancename_contextlevel_contextname_questi
             "questionbankentryid": "727",
             "filepath": "\/top\/Default-for-T1\/Slope-of-line.xml", // Relative to top of the repository
             "format": "xml", // Currently always XML
-            "importedversion": "1", // Question version in Moodle on manifest creation or after last import
+            "importedversion": "1", // Version created from the repository file on manifest creation or after last import
             "exportedversion": "1", // Question version last exported from Moodle
             "currentcommit": "371a103f2465319494c69500a84626a9d19e75f8", // Current Git hash of question file
             "moodlecommit": "371a103f2465319494c69500a84626a9d19e75f8" // Git hash of file when last imported into Moodle

@@ -80,7 +80,7 @@ class import_question extends external_api {
     public static function execute_returns() {
         return new external_single_structure([
             'questionbankentryid' => new external_value(PARAM_SEQUENCE, 'questionbankentry id'),
-            'version' => new external_value(PARAM_SEQUENCE, 'question version'),
+            'version' => new external_value(PARAM_SEQUENCE, 'question version created from the imported file'),
             'validation' => new external_value(PARAM_RAW, 'validation issues'),
         ]);
     }
@@ -283,9 +283,14 @@ class import_question extends external_api {
             $response->questionbankentryid = $params['questionbankentryid'];
         }
         if ($response->questionbankentryid) {
-            $response->version = $DB->get_field_sql(
-                'SELECT MAX(version) FROM {question_versions} WHERE questionbankentryid = :questionbankentryid',
-                ['questionbankentryid' => $response->questionbankentryid]
+            // Report the version created from the repository file. An import hook
+            // may create a later Moodle version, which must be exported before
+            // GitSync permits another repository import.
+            $response->version = $DB->get_field(
+                'question_versions',
+                'version',
+                ['questionid' => $qformat->questionids[0]],
+                MUST_EXIST
             );
         }
         // Discards any stray output the (core Moodle) import machinery above may have
