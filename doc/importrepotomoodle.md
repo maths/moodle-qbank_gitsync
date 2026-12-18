@@ -84,6 +84,8 @@ You can still enter a subdirectory to only re-import some of the questions.
 
 Import will only be possible if there are not updates to the questions in Moodle which haven't been exported.
 
+Some question types may create a follow-up Moodle version while processing an import. For example, STACK can add an ATLAS ID as a new version after importing a question that does not have one. GitSync records the version created from the repository file, so a later import stops until you run `exportrepofrommoodle.php`. This brings the follow-up change into the repository and prevents a later import from replacing it.
+
 Only questions that have changed in the repo since the last import will be imported to Moodle
 (to avoid creating a new version in Moodle when nothing has changed).
 
